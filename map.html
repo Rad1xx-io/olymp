@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Олимп: 3D-карта маршрута</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1420;color:#e8eef6;font:15px/1.45 "Golos Text",system-ui,sans-serif}
+#c{position:fixed;inset:0;display:block;touch-action:none}
+.top{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(#0b1420ee,#0b142000);pointer-events:none;z-index:3}
+.top h1{margin:0;font:800 18px/1.2 Unbounded,sans-serif}
+.top a,.btns button{pointer-events:auto}
+.back{color:#0b1420;background:#ffc93c;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px;white-space:nowrap}
+.lab{position:fixed;left:0;top:0;pointer-events:auto;cursor:pointer;z-index:2;white-space:nowrap;text-align:center}
+.lab b{display:block;font-weight:700;font-size:13px;padding:4px 8px;border-radius:8px;background:#0b1420e0;border:2px solid var(--c);color:#fff}
+.lab small{display:block;font-size:12px;color:#cfe0f2;text-shadow:0 1px 3px #000}
+.lab i{display:block;width:2px;height:16px;margin:0 auto;background:var(--c)}
+.lab.dim b{border-style:dashed;opacity:.8}
+.panel{position:fixed;left:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;max-width:min(380px,calc(100% - 24px));background:#0b1420e8;border:1px solid #22324a;border-radius:14px;padding:12px 14px}
+.panel h2{margin:0 0 6px;font:800 14px Unbounded,sans-serif}
+.panel ol{margin:0;padding-left:18px}.panel li{margin:2px 0}
+.panel .k{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:13px;color:#9fb0c6}
+.panel .k span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.panel .k span.ln::before{width:18px;height:4px;border-radius:2px;vertical-align:2px}
+.btns{position:fixed;right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;gap:8px}
+.btns button{font:700 14px "Golos Text",sans-serif;color:#e8eef6;background:#111d2ee8;border:1px solid #22324a;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+.btns button:hover{border-color:#ff5a1f}
+.hide{display:none}
+#tg{position:fixed;left:12px;bottom:12px;z-index:4}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;color:#9fb0c6;z-index:1}
+.note{font-size:12px;color:#9fb0c6;margin-top:8px}
+@media(max-width:640px){.top h1{font-size:14px}.panel{font-size:13px;padding:10px 12px;max-width:calc(100% - 120px)}.lab b{font-size:12px;padding:3px 6px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">Загружаю рельеф…</div>
+<div class="top"><h1>Олимп: путь на Сколио</h1><a class="back" href="./">← План</a></div>
+<div class="panel" id="panel">
+  <h2>Наш путь, юго-западная сторона</h2>
+  <ol>
+    <li><b>Врисопулес, 1 800 м</b> → укрытие Мигодзидис: ~2–2,5 ч зимой</li>
+    <li>Мигодзидис, <b>ночёвка</b> → Агиос Антониос: ~2–2,5 ч</li>
+    <li>Агиос Антониос → <b>Сколио, 2 912 м</b> по гребню: ~1–1,5 ч</li>
+  </ol>
+  <div class="k"><span class="ln" style="--c:#ff5a1f">наш путь ~5,7 км</span><span style="--c:#4fd69c">старт</span><span style="--c:#ffc93c">укрытие</span><span style="--c:#ff5a1f">цель</span><span style="--c:#8a99ad">не наш путь</span></div>
+  <div class="note">Крутить — одним пальцем, приближать — двумя. Нажмите на метку, чтобы подлететь к ней. Рельеф по спутниковым данным высот (~50 м), высота растянута в 1,4 раза.</div>
+</div>
+<div class="btns"><button id="bAll" type="button">Весь путь</button><button id="bTop" type="button">Сверху</button><button id="bInfo" type="button">Скрыть текст</button></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+const LAT0=40.0,LAT1=40.13,LON0=22.26,LON1=22.46,W=340,H=290,EX=1.4;
+const MX=(LON1-LON0)*111320*Math.cos(40.065*Math.PI/180),MZ=(LAT1-LAT0)*111320;
+const S=0.01; // 1 unit = 100 m
+const ROUTE=[[40.03932,22.33928],[40.04014,22.33991],[40.04039,22.34007],[40.04089,22.34025],[40.04094,22.34041],[40.04105,22.34035],[40.0413,22.34054],[40.04183,22.3414],[40.04291,22.34235],[40.04419,22.34345],[40.0457,22.3443],[40.04774,22.34529],[40.04819,22.3462],[40.05044,22.34721],[40.0512,22.34753],[40.05543,22.34904],[40.05586,22.34879],[40.0562,22.34869],[40.05639,22.34864],[40.05645,22.34866],[40.05675,22.34859],[40.05681,22.34857],[40.05724,22.34841],[40.05762,22.34828],[40.058,22.34817],[40.05827,22.34806],[40.0586,22.34791],[40.05884,22.3478],[40.05901,22.34772],[40.0594,22.34761],[40.05971,22.34756],[40.05992,22.34755],[40.06012,22.34756],[40.0604,22.34757],[40.06079,22.34755],[40.06112,22.3476],[40.06133,22.34763],[40.06161,22.34758],[40.06206,22.34764],[40.06228,22.34763],[40.06245,22.34767],[40.06268,22.34765],[40.06288,22.34769],[40.06302,22.34766],[40.06326,22.34764],[40.06345,22.3476],[40.06364,22.34759],[40.06381,22.34764],[40.06406,22.34763],[40.06411,22.34769],[40.06439,22.34792],[40.06449,22.34795],[40.06461,22.34801],[40.06468,22.3481],[40.06481,22.34808],[40.06508,22.34812],[40.06522,22.34821],[40.06529,22.34834],[40.06537,22.34841],[40.06544,22.34849],[40.06558,22.34856],[40.0657,22.34867],[40.06575,22.34875],[40.0659,22.34892],[40.06595,22.34894],[40.066,22.34899],[40.06613,22.3492],[40.06618,22.34921],[40.06622,22.34929],[40.06626,22.34928],[40.06631,22.34936],[40.0664,22.34939],[40.06647,22.34941],[40.06648,22.34947],[40.06652,22.34952],[40.06657,22.34951],[40.06663,22.34952],[40.06669,22.34955],[40.06672,22.34961],[40.06677,22.34967],[40.06683,22.34965],[40.06686,22.34972],[40.06693,22.3497],[40.067,22.34972],[40.06708,22.34982],[40.06712,22.34983],[40.06714,22.34981],[40.06718,22.34989],[40.06722,22.3499],[40.06724,22.34997],[40.06727,22.35001],[40.06731,22.35012],[40.06737,22.35019],[40.0674,22.35038],[40.06739,22.35065],[40.06742,22.35081],[40.06745,22.35088],[40.06749,22.3509],[40.06747,22.35096],[40.06746,22.35106],[40.06745,22.35119],[40.06745,22.35123],[40.06745,22.35119],[40.06746,22.35106],[40.06747,22.35096],[40.06749,22.3509],[40.06752,22.35068],[40.06756,22.3505],[40.06761,22.35032],[40.06767,22.35022],[40.06765,22.35004],[40.06764,22.34982],[40.06766,22.34962],[40.06765,22.34942],[40.06761,22.34924],[40.06757,22.34904],[40.06761,22.34895],[40.06762,22.34876],[40.06762,22.34852],[40.06766,22.34806],[40.06768,22.34789],[40.06772,22.34771],[40.06782,22.3476],[40.06792,22.3473],[40.06802,22.34716],[40.06807,22.34702],[40.06805,22.34685],[40.06813,22.34673],[40.06819,22.34662],[40.06827,22.34652],[40.06836,22.34649],[40.06843,22.34645],[40.06844,22.34629],[40.06849,22.34623],[40.06862,22.34615],[40.06868,22.34606],[40.06882,22.34588],[40.06898,22.3457],[40.06919,22.34554],[40.06925,22.34549],[40.06933,22.34546],[40.0695,22.34539],[40.06966,22.34539],[40.06999,22.34532],[40.07023,22.34524],[40.07043,22.34517],[40.07065,22.3451],[40.07077,22.34504],[40.07091,22.34503],[40.0712,22.3451],[40.07151,22.34525],[40.07193,22.34546],[40.07225,22.34568],[40.07258,22.3459],[40.07274,22.34609],[40.07286,22.3462],[40.07297,22.34632],[40.07332,22.34674],[40.07371,22.34716],[40.07392,22.34733],[40.07411,22.34754],[40.07433,22.34775],[40.07451,22.34782],[40.07475,22.34782],[40.075,22.34785],[40.07519,22.34786],[40.07533,22.3478],[40.07552,22.3477],[40.07586,22.34755],[40.07599,22.34754],[40.07608,22.34758],[40.07622,22.34773],[40.07628,22.34779],[40.07637,22.34789],[40.07645,22.34805],[40.0766,22.34827],[40.07671,22.34843],[40.07682,22.34857],[40.07695,22.34867],[40.07702,22.34874],[40.0771,22.34878],[40.07719,22.34877],[40.07729,22.3487],[40.07742,22.34859],[40.07756,22.34854],[40.07777,22.34847],[40.07796,22.34839],[40.07818,22.34832],[40.07831,22.34829],[40.07847,22.34825],[40.07873,22.34823],[40.07887,22.34826],[40.079,22.3483],[40.07915,22.34832],[40.07921,22.34833],[40.07937,22.34843],[40.0795,22.34846],[40.07962,22.34844],[40.07974,22.34847],[40.0799,22.34855],[40.07997,22.3486],[40.07999,22.3486],[40.08004,22.34862],[40.08009,22.34867],[40.08015,22.34872],[40.08017,22.34871],[40.0802,22.3487],[40.08027,22.34873],[40.08031,22.34875],[40.08035,22.34877],[40.08038,22.34879],[40.08043,22.34883],[40.08046,22.34886],[40.0805,22.34889],[40.08053,22.3489],[40.08054,22.34892],[40.08056,22.34895],[40.08059,22.34899],[40.08061,22.34901],[40.08064,22.34903],[40.08068,22.34906],[40.08072,22.34911],[40.08074,22.34913],[40.08077,22.34912],[40.08078,22.3491],[40.08079,22.34909],[40.08084,22.34912],[40.08088,22.34913],[40.08099,22.34923],[40.08101,22.34924],[40.08108,22.3493],[40.08114,22.34933],[40.08119,22.34938],[40.08121,22.34941],[40.08123,22.34942],[40.08127,22.34945],[40.08129,22.34946],[40.08132,22.34942],[40.08134,22.34942],[40.08136,22.34945],[40.08138,22.34947],[40.08141,22.34947],[40.08143,22.34948],[40.08146,22.34948],[40.08149,22.34951],[40.08152,22.34951],[40.08154,22.34953],[40.08156,22.34953],[40.08163,22.34956],[40.08166,22.34958],[40.08169,22.34959],[40.08172,22.34959],[40.08174,22.34957],[40.08176,22.34958],[40.08177,22.34959],[40.08181,22.34959],[40.08183,22.3496],[40.08187,22.34961],[40.08192,22.34964],[40.08198,22.34969],[40.08203,22.34971],[40.08206,22.34974],[40.08209,22.34976],[40.08211,22.34974],[40.08213,22.34976]];
+const PTS=[
+ {n:"Врисопулес",d:"1 800 м · старт, приют у военного центра",lat:40.03935,lon:22.33901,e:1800,c:"#4fd69c"},
+ {n:"Укрытие Мигодзидис",d:"2 360 м · ночёвка",lat:40.05629,lon:22.3485,e:2360,c:"#ffc93c"},
+ {n:"Агиос Антониос",d:"2 816 м · укрытие на вершине",lat:40.06754,lon:22.35127,e:2816,c:"#ffc93c"},
+ {n:"Сколио",d:"2 912 м · наша вершина",lat:40.08212,lon:22.34978,e:2912,c:"#ff5a1f"},
+ {n:"Митикас",d:"2 918 м · высшая точка, зимой не идём",lat:40.08624,lon:22.35855,e:2918,c:"#8a99ad",dim:1},
+ {n:"Приют А Спилиос Агапитос",d:"2 100 м · зимой закрыт, лавины",lat:40.08002,lon:22.37295,e:2100,c:"#8a99ad",dim:1},
+ {n:"Укрытие Христаки",d:"2 413 м",lat:40.07202,lon:22.33594,e:2413,c:"#8a99ad",dim:1}
+];
+
+const buf=await (await fetch("height.bin")).arrayBuffer();
+const HT=new Uint16Array(buf);
+const hAt=(fx,fz)=>{fx=Math.max(0,Math.min(W-1.001,fx));fz=Math.max(0,Math.min(H-1.001,fz));const x=Math.floor(fx),z=Math.floor(fz),a=fx-x,b=fz-z;
+ const g=(i,j)=>HT[j*W+i];return g(x,z)*(1-a)*(1-b)+g(x+1,z)*a*(1-b)+g(x,z+1)*(1-a)*b+g(x+1,z+1)*a*b};
+const grid=(lat,lon)=>[(lon-LON0)/(LON1-LON0)*(W-1),(LAT1-lat)/(LAT1-LAT0)*(H-1)];
+const BASE=500;
+const pos=(lat,lon,up=0)=>{const [gx,gz]=grid(lat,lon);return new THREE.Vector3((gx/(W-1)-.5)*MX*S,((hAt(gx,gz)-BASE)*EX+up)*S,(gz/(H-1)-.5)*MZ*S)};
+
+const cv=document.getElementById("c");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+scene.background=new THREE.Color("#0b1420");
+scene.fog=new THREE.Fog("#0b1420",160,420);
+const cam=new THREE.PerspectiveCamera(45,1,1,2000);
+const ctl=new OrbitControls(cam,cv);
+ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=330;
+
+// terrain
+const geo=new THREE.PlaneGeometry(MX*S,MZ*S,W-1,H-1);geo.rotateX(-Math.PI/2);
+const P=geo.attributes.position,col=new Float32Array(P.count*3);
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i;P.setY(k,(HT[k]-BASE)*EX*S)}
+geo.computeVertexNormals();
+const N=geo.attributes.normal,cc=new THREE.Color(),c1=new THREE.Color(),rnd=(i,j)=>{const s=Math.sin(i*12.9898+j*78.233)*43758.5453;return s-Math.floor(s)};
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i,h=HT[k],ny=N.getY(k),steep=1-ny;
+ const snowLine=1750+rnd(i,j)*150;
+ if(h<1100)cc.set("#2f5a34");else if(h<1500)cc.set("#3c6a3c").lerp(c1.set("#5b6b47"),(h-1100)/400);
+ else if(h<snowLine)cc.set("#6b6a55").lerp(c1.set("#8d8b7c"),(h-1500)/(snowLine-1500));
+ else cc.set("#f3f7fb").lerp(c1.set("#cfdcea"),Math.min(1,(h-snowLine)/1500));
+ if(h>=snowLine&&steep>0.42)cc.lerp(c1.set("#5d5f66"),Math.min(1,(steep-.42)*3));
+ else if(h<snowLine&&steep>0.5)cc.lerp(c1.set("#6e6a64"),.5);
+ col.set([cc.r,cc.g,cc.b],k*3)}
+geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,metalness:0,flatShading:false})));
+// skirt base
+const skirt=new THREE.Mesh(new THREE.BoxGeometry(MX*S,2,MZ*S),new THREE.MeshStandardMaterial({color:"#16243a"}));skirt.position.y=-1.01;scene.add(skirt);
+
+scene.add(new THREE.HemisphereLight("#cfe3ff","#1b2433",.75));
+const sun=new THREE.DirectionalLight("#fff4e0",1.6);sun.position.set(-120,160,-60);scene.add(sun);
+
+// route
+const rp=ROUTE.map(([a,b])=>pos(a,b,14));
+const curve=new THREE.CatmullRomCurve3(rp,false,"centripetal",.2);
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,700,.32,8,false),new THREE.MeshBasicMaterial({color:"#ff5a1f"})));
+
+// markers + html labels
+const labs=PTS.map(p=>{const v=pos(p.lat,p.lon,20);
+ const m=new THREE.Mesh(new THREE.SphereGeometry(p.dim?.6:.9,16,12),new THREE.MeshBasicMaterial({color:p.c}));m.position.copy(v);scene.add(m);
+ const el=document.createElement("div");el.className="lab"+(p.dim?" dim":"");el.style.setProperty("--c",p.c);
+ el.innerHTML="<b>"+p.n+"</b><small>"+p.d+"</small><i></i>";document.body.appendChild(el);
+ el.addEventListener("click",()=>fly(v,40,p.dim?0.9:0.6));return {el,v}});
+
+// camera
+const mid=pos(40.06,22.346,0);
+let anim=null;
+function fly(target,dist,az=0.7,pol=1.0){const from={p:cam.position.clone(),t:ctl.target.clone()};
+ const to={t:target.clone(),p:target.clone().add(new THREE.Vector3(Math.sin(az)*Math.sin(pol),Math.cos(pol),Math.cos(az)*Math.sin(pol)).multiplyScalar(dist))};
+ const t0=performance.now();anim=n=>{const k=Math.min(1,(n-t0)/1200),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+ cam.position.lerpVectors(from.p,to.p,e);ctl.target.lerpVectors(from.t,to.t,e);if(k>=1)anim=null}}
+cam.position.copy(mid).add(new THREE.Vector3(-70,95,150));ctl.target.copy(mid);
+document.getElementById("bAll").onclick=()=>fly(mid,150,-0.45,0.95);
+document.getElementById("bTop").onclick=()=>fly(mid,190,0,0.05);
+const panel=document.getElementById("panel"),bi=document.getElementById("bInfo");
+bi.onclick=()=>{panel.classList.toggle("hide");bi.textContent=panel.classList.contains("hide")?"Показать текст":"Скрыть текст"};
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener("resize",size);size();
+document.getElementById("load").remove();
+const tmp=new THREE.Vector3();
+R.setAnimationLoop(n=>{if(anim)anim(n);ctl.update();R.render(scene,cam);
+ const w=innerWidth,h=innerHeight;
+ for(const L of labs){tmp.copy(L.v).project(cam);const vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1;
+  L.el.style.display=vis?"":"none";if(vis){L.el.style.transform="translate("+((tmp.x+1)/2*w)+"px,"+((1-tmp.y)/2*h)+"px) translate(-50%,-100%)";L.el.style.zIndex=String(1000-Math.round(tmp.z*500))}}
+});
+</script>
+</body>
+</html>
