@@ -116,6 +116,8 @@ footer{color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){.prog i b{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
@@ -171,7 +173,7 @@ footer{color:var(--soft);font-size:14px}
 <section class="band" id="months">
   <div class="wrap">
     <h2>Подготовка: 4 станции до горы</h2>
-    <p class="lead">Цифры 1–4 — это флажки на картинке сверху. Галочки общие: их видят все участники (статус — в меню сверху справа). Цветная метка показывает, кто делает.</p>
+    <p class="lead">Цифры 1–4 — это флажки на картинке сверху. Галочки общие: их видят все, у кого есть ссылка (статус — в меню сверху справа). Цветная метка показывает, кто делает.</p>
     <div class="legend"><span><span class="who w-nl">НЛ</span>едут из Нидерландов</span><span><span class="who w-ua">УКР</span>едут из Украины</span><span><span class="who w-all">Все</span>вся группа</span></div>
     <div class="route" id="route"></div>
   </div>
@@ -343,7 +345,7 @@ const GS=[["stove","Горелка и кастрюля","одолжить или
 const SY={db:null},NT={};
 const stat=document.getElementById("sync");
 const setStat=(t,ok)=>{stat.textContent=t;stat.dataset.ok=ok?"1":"0"};
-const sync=async(id,obj)=>{if(!SY.db)return;try{await SY.db.doc("ticks/"+id).set(Object.assign({id},obj))}catch(e){setStat("Не сохранилось: у вас нет права на запись",false)}};
+const sync=async(id,obj)=>{if(!SY.db)return;try{await SY.db.collection("olymp").doc(id).set(Object.assign({id},obj))}catch(e){setStat("Не сохранилось, проверьте интернет",false)}};
 const KG="olympT1g",KN="olympT1n";let GG={},NN=["Участник 1","Участник 2","Участник 3","Участник 4"];
 try{GG=JSON.parse(localStorage.getItem(KG)||"{}")||{};const n=JSON.parse(localStorage.getItem(KN)||"null");if(Array.isArray(n)&&n.length===4)NN=n.map(String)}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -372,11 +374,11 @@ const applyAll=docs=>{const T={};docs.forEach(d=>{const x=d.data()||{};const id=
  GS.forEach(it=>{const k="s_"+it[0],v=T[k]?T[k].v:undefined;NN.forEach((n,p)=>{const el=document.getElementById(k+"_"+p);if(el)el.checked=(v===p)});if(typeof v==="number")GG[k]=v;else delete GG[k]});
  [0,1,2,3].forEach(p=>{const x=T["nm"+p];if(x&&typeof x.n==="string"&&x.n.trim()){NN[p]=x.n.slice(0,14);document.getElementById("th"+p).textContent=NN[p];const inp=document.getElementById("nm"+p);if(document.activeElement!==inp)inp.value=NN[p]}});
  foot()};
-(async()=>{const to=setTimeout(()=>setStat("Нет связи: галочки пока только в этом браузере",false),10000);
- let db=null;try{if(window.claude&&claude.use)db=await claude.use("db")}catch(e){}
- if(!db){clearTimeout(to);setStat("Галочки пока сохраняются только в этом браузере",false);return}
- SY.db=db;
- db.collection("ticks").onSnapshot(snap=>{clearTimeout(to);if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;applyAll(snap.docs);setStat("Общие галочки: видят все участники",true)},err=>{clearTimeout(to);SY.db=null;setStat("Нет доступа к общим галочкам",false)});
+(()=>{const to=setTimeout(()=>setStat("Нет связи: галочки пока только в этом браузере",false),10000);
+ if(!window.firebase){clearTimeout(to);setStat("Нет связи: галочки пока только в этом браузере",false);return}
+ const app=firebase.initializeApp({apiKey:"AIzaSyDizLEulIoCpnrYZwXTp2tVbFq5nUpwELo",authDomain:"olymp-95674.firebaseapp.com",projectId:"olymp-95674",storageBucket:"olymp-95674.firebasestorage.app",messagingSenderId:"80555043110",appId:"1:80555043110:web:3dba191ad3c6fd582a39e7"});
+ const db=firebase.firestore(app);SY.db=db;
+ db.collection("olymp").onSnapshot(snap=>{clearTimeout(to);if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;applyAll(snap.docs);setStat("Общие галочки: видят все, у кого есть ссылка",true)},err=>{clearTimeout(to);SY.db=null;setStat("Нет доступа к общим галочкам",false)});
 })();
 
 const B=[["Самолёт (пример)","€215","€215"],["Багаж (чемодан на двоих)","~€50","~€50"],["Поезд NS до аэропорта / автобус Украина ↔ Нидерланды + NS","~€46","~€250"],["Жильё внизу","~€60","~€60"],["Поезд и такси в Греции","~€40","~€40"],["Еда и газ","~€110","~€110"],["Страховка с покрытием зимних гор","~€60","~€60"]];
