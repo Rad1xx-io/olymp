@@ -363,8 +363,8 @@ const applyAll=docs=>{const T={};docs.forEach(d=>{const x=d.data()||{};const id=
  db.collection("olymp").onSnapshot(snap=>{clearTimeout(to);if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;applyAll(snap.docs);setStat("Общие галочки: видят все, у кого есть ссылка",true)},err=>{clearTimeout(to);SY.db=null;setStat("Нет доступа к общим галочкам",false)});
 })();
 
-const B=[["Самолёт (пример)","€215","€215"],["Багаж (чемодан на двоих)","~€50","~€50"],["Поезд NS до аэропорта / поезд Украина ↔ Будапешт + ночь в хостеле","~€46","~€140"],["Жильё внизу","~€60","~€60"],["Поезд и такси в Греции","~€40","~€40"],["Еда и газ","~€110","~€110"],["Страховка с покрытием зимних гор","~€60","~€60"]];
-document.getElementById("budT").innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td class="n">${b[2]}</td></tr>`).join("")+`<tr class="tot"><td>Итого</td><td class="n">≈ €580</td><td class="n">≈ €560</td></tr>`;
+const B=[["Самолёт (пример)","€215","€104"],["Багаж (чемодан на двоих)","~€50","~€50"],["Поезд NS до аэропорта / поезд Украина ↔ Будапешт + ночь в хостеле","~€46","~€140"],["Жильё внизу","~€60","~€60"],["Поезд и такси в Греции","~€40","~€40"],["Еда и газ","~€110","~€110"],["Страховка с покрытием зимних гор","~€60","~€60"]];
+document.getElementById("budT").innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td class="n">${b[2]}</td></tr>`).join("")+`<tr class="tot"><td>Итого</td><td class="n">≈ €580</td><td class="n">≈ €565</td></tr>`;
 
 }
 </script>
