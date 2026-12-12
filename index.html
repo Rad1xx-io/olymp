@@ -90,8 +90,6 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 .nl .uc{background:var(--card);border:1px solid var(--line)}
 .uc ul{margin:8px 0 0;padding-left:18px}.uc li{margin-bottom:6px}
 .ua .uc.warn{border-color:var(--ye);background:rgba(255,201,60,.12)}
-.msg{background:#0a1f38;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:18px;margin-top:22px}
-.msg pre{white-space:pre-wrap;font:15px/1.55 "Golos Text",sans-serif;margin:12px 0 0;color:#eef4fb}
 .btn{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ye);color:#0f1a2a;cursor:pointer}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin-bottom:16px}
@@ -267,22 +265,6 @@ footer{color:var(--soft);font-size:14px}
       <div class="uc"><h3>В Греции</h3><ul><li>Деньги — евро, почти везде можно платить картой.</li><li>Экстренная помощь: <b>112</b>.</li><li>Связь: роуминг у своего оператора или eSIM на ЕС.</li></ul></div>
       <div class="uc"><h3>Что взять своё</h3><ul><li>Кошки, ледоруб, спальник — если есть свои.</li><li>Ботинки, в которых уже ходили, а не новые.</li><li>Термос и фонарь с запасными батарейками.</li></ul></div>
     </div>
-    <div class="msg">
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h3>Сообщение для группы из Украины</h3><button class="btn" id="copy" type="button">Скопировать</button></div>
-      <pre id="msgT">Привет! План по Олимпу.
-Пример дат: пятница 12 – понедельник 15 марта 2027. Сначала вы приезжаете к нам в Нидерланды до четверга 11 марта. В пятницу утром все вместе летим из Амстердама в Салоники, обратно в понедельник.
-
-Что сделать сейчас:
-1. Если служишь — узнай у командира, реально ли отпуск на ~10–11 дней С РАЗРЕШЕНИЕМ на выезд за границу (приказ + отметка в отпускном билете). Без этого билеты не покупаем.
-2. Если тебе 18–22 — проверь военный учёт в «Резерв+».
-3. Проверьте загранпаспорта: биометрические и действуют минимум 3 месяца после поездки.
-4. Посмотрите автобус Украина → Нидерланды к четвергу и обратно после понедельника.
-
-Денег без снаряжения ≈ €790 на человека вместе с дорогой до Нидерландов.
-Вещи: на странице есть список с дешёвыми вариантами. Напишите, что у вас уже есть.
-
-Правило: в назначенное время разворачиваемся, где бы ни были. Решение идти на вершину принимаем на месте по погоде.</pre>
-    </div>
   </div>
 </section>
 
@@ -384,8 +366,6 @@ const applyAll=docs=>{const T={};docs.forEach(d=>{const x=d.data()||{};const id=
 const B=[["Самолёт (пример)","€215","€215"],["Багаж (чемодан на двоих)","~€50","~€50"],["Поезд NS до аэропорта / автобус Украина ↔ Нидерланды + NS","~€46","~€250"],["Жильё внизу","~€60","~€60"],["Поезд и такси в Греции","~€40","~€40"],["Еда и газ","~€110","~€110"],["Страховка с покрытием зимних гор","~€60","~€60"]];
 document.getElementById("budT").innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td class="n">${b[2]}</td></tr>`).join("")+`<tr class="tot"><td>Итого</td><td class="n">≈ €580</td><td class="n">≈ €790</td></tr>`;
 
-const cb=document.getElementById("copy");
-cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("msgT").textContent);cb.textContent="Скопировано"}catch(e){cb.textContent="Выделите текст и скопируйте вручную"}setTimeout(()=>cb.textContent="Скопировать",2500)});
 }
 </script>
 </body>
