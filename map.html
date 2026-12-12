@@ -9,15 +9,16 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#0b1420;color:#e8eef6;font:15px/1.45 "Golos Text",system-ui,sans-serif}
-#c{position:fixed;inset:0;display:block;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .top{position:fixed;left:0;right:0;top:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(#0b1420ee,#0b142000);pointer-events:none;z-index:3}
 .top h1{margin:0;font:800 18px/1.2 Unbounded,sans-serif}
 .top a,.btns button{pointer-events:auto}
 .back{color:#0b1420;background:#ffc93c;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px;white-space:nowrap}
 .lab{position:fixed;left:0;top:0;pointer-events:auto;cursor:pointer;z-index:2;white-space:nowrap;text-align:center}
 .lab b{display:block;font-weight:700;font-size:13px;padding:4px 8px;border-radius:8px;background:#0b1420e0;border:2px solid var(--c);color:#fff}
-.lab small{display:block;font-size:12px;color:#cfe0f2;text-shadow:0 1px 3px #000}
+.lab small{display:block;font-size:11px;color:#cfe0f2;text-shadow:0 1px 3px #000}
 .lab i{display:block;width:2px;height:16px;margin:0 auto;background:var(--c)}
+.lab{visibility:hidden}
 .lab.dim b{border-style:dashed;opacity:.8}
 .panel{position:fixed;left:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;max-width:min(380px,calc(100% - 24px));background:#0b1420e8;border:1px solid #22324a;border-radius:14px;padding:12px 14px}
 .panel h2{margin:0 0 6px;font:800 14px Unbounded,sans-serif}
@@ -32,7 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1420;color:#e8eef6;
 #tg{position:fixed;left:12px;bottom:12px;z-index:4}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-weight:700;color:#9fb0c6;z-index:1}
 .note{font-size:12px;color:#9fb0c6;margin-top:8px}
-@media(max-width:640px){.top h1{font-size:14px}.panel{font-size:13px;padding:10px 12px;max-width:calc(100% - 120px)}.lab b{font-size:12px;padding:3px 6px}}
+@media(max-width:640px){.panel .note{display:none}.top h1{font-size:14px}.panel{font-size:13px;padding:10px 12px;max-width:calc(100% - 120px)}.lab b{font-size:12px;padding:3px 6px}}
 </style>
 </head>
 <body>
@@ -47,7 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1420;color:#e8eef6;
     <li>Агиос Антониос → <b>Сколио, 2 912 м</b> по гребню: ~1–1,5 ч</li>
   </ol>
   <div class="k"><span class="ln" style="--c:#ff5a1f">наш путь ~5,7 км</span><span style="--c:#4fd69c">старт</span><span style="--c:#ffc93c">укрытие</span><span style="--c:#ff5a1f">цель</span><span style="--c:#8a99ad">не наш путь</span></div>
-  <div class="note">Крутить — одним пальцем, приближать — двумя. Нажмите на метку, чтобы подлететь к ней. Рельеф по спутниковым данным высот (~50 м), высота растянута в 1,4 раза.</div>
+  <div class="note" id="hint">Крутить — одним пальцем, приближать — двумя. Нажмите на метку, чтобы подлететь к ней. Рельеф по спутниковым данным высот (~50 м), высота растянута в 1,4 раза.</div>
 </div>
 <div class="btns"><button id="bAll" type="button">Весь путь</button><button id="bTop" type="button">Сверху</button><button id="bInfo" type="button">Скрыть текст</button></div>
 
@@ -83,7 +84,7 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene();
 scene.background=new THREE.Color("#0b1420");
-scene.fog=new THREE.Fog("#0b1420",160,420);
+scene.fog=new THREE.Fog("#0b1420",420,900);
 const cam=new THREE.PerspectiveCamera(45,1,1,2000);
 const ctl=new OrbitControls(cam,cv);
 ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=12;ctl.maxDistance=330;
@@ -120,29 +121,39 @@ const labs=PTS.map(p=>{const v=pos(p.lat,p.lon,20);
  const m=new THREE.Mesh(new THREE.SphereGeometry(p.dim?.6:.9,16,12),new THREE.MeshBasicMaterial({color:p.c}));m.position.copy(v);scene.add(m);
  const el=document.createElement("div");el.className="lab"+(p.dim?" dim":"");el.style.setProperty("--c",p.c);
  el.innerHTML="<b>"+p.n+"</b><small>"+p.d+"</small><i></i>";document.body.appendChild(el);
- el.addEventListener("click",()=>fly(v,40,p.dim?0.9:0.6));return {el,v}});
+ el.addEventListener("click",()=>fly(v,60,-1.0,1.0));return {el,v,line:el.querySelector("i"),dim:p.dim}});
 
 // camera
-const mid=pos(40.06,22.346,0);
+const mid=pos(40.062,22.347,0);mid.y-=4;
 let anim=null;
 function fly(target,dist,az=0.7,pol=1.0){const from={p:cam.position.clone(),t:ctl.target.clone()};
  const to={t:target.clone(),p:target.clone().add(new THREE.Vector3(Math.sin(az)*Math.sin(pol),Math.cos(pol),Math.cos(az)*Math.sin(pol)).multiplyScalar(dist))};
  const t0=performance.now();anim=n=>{const k=Math.min(1,(n-t0)/1200),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
  cam.position.lerpVectors(from.p,to.p,e);ctl.target.lerpVectors(from.t,to.t,e);if(k>=1)anim=null}}
-cam.position.copy(mid).add(new THREE.Vector3(-70,95,150));ctl.target.copy(mid);
-document.getElementById("bAll").onclick=()=>fly(mid,150,-0.45,0.95);
-document.getElementById("bTop").onclick=()=>fly(mid,190,0,0.05);
+const off=(az,pol,d)=>new THREE.Vector3(Math.sin(az)*Math.sin(pol),Math.cos(pol),Math.cos(az)*Math.sin(pol)).multiplyScalar(d);
+const PORT=innerHeight>innerWidth;const VA=[PORT?-0.45:-1.15,1.08,PORT?150:105];cam.position.copy(mid).add(off(...VA));ctl.target.copy(mid);
+document.getElementById("bAll").onclick=()=>fly(mid,VA[2],VA[0],VA[1]);
+document.getElementById("bTop").onclick=()=>fly(mid,190*Math.max(1,innerHeight/innerWidth*0.85),0,0.05);
 const panel=document.getElementById("panel"),bi=document.getElementById("bInfo");
+if(innerWidth<640){panel.classList.add("hide");bi.textContent="Показать текст"}
 bi.onclick=()=>{panel.classList.toggle("hide");bi.textContent=panel.classList.contains("hide")?"Показать текст":"Скрыть текст"};
 
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener("resize",size);size();
 document.getElementById("load").remove();
-const tmp=new THREE.Vector3();
+const tmp=new THREE.Vector3();window.__d={cam,ctl,labs};
 R.setAnimationLoop(n=>{if(anim)anim(n);ctl.update();R.render(scene,cam);
  const w=innerWidth,h=innerHeight;
- for(const L of labs){tmp.copy(L.v).project(cam);const vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1;
-  L.el.style.display=vis?"":"none";if(vis){L.el.style.transform="translate("+((tmp.x+1)/2*w)+"px,"+((1-tmp.y)/2*h)+"px) translate(-50%,-100%)";L.el.style.zIndex=String(1000-Math.round(tmp.z*500))}}
+ const placed=[{l:0,r:w,t:-999,b:64}];const bb=document.querySelector(".btns").getBoundingClientRect();placed.push({l:bb.left,r:bb.right,t:bb.top,b:bb.bottom});if(!panel.classList.contains("hide")){const pr=panel.getBoundingClientRect();placed.push({l:pr.left,r:pr.right,t:pr.top,b:pr.bottom})}
+ for(const L of labs){tmp.copy(L.v).project(cam);let vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1;
+  let x=(tmp.x+1)/2*w;const y=(1-tmp.y)/2*h;if(vis){const hw=(L.el.offsetWidth||120)/2+4;x=Math.max(hw,Math.min(w-hw,x))}
+  let up=0;
+  if(vis){const bw=L.el.offsetWidth||120,bh=(L.el.offsetHeight||40)-L.line.offsetHeight+16;vis=false;
+   for(const sh of [0,1,-1,2,3]){if(sh<0&&L.dim)continue;const yy=y-16-sh*(bh-10),r={l:x-bw/2,r:x+bw/2,t:yy-bh+16,b:yy+2};
+    if(!placed.some(q=>r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t)){placed.push(r);vis=true;up=sh*(bh-10);break}}
+   if(!vis&&!L.dim){vis=true;up=0}}
+  L.el.style.visibility=vis?"visible":"hidden";
+  if(vis){L.line.style.height=Math.max(10,16+up)+"px";L.el.style.transform="translate("+x+"px,"+y+"px) translate(-50%,-100%)"}}
 });
 </script>
 </body>
