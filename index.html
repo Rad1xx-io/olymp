@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Олимп зимой: план группы</title>
+<meta name="claude:search" content="Шаблон плана зимнего похода на гору Олимп в Греции для группы из четырёх человек, часть которых едет из Нидерландов, а часть из Украины. Подготовка по месяцам со стрелками и галочками, пример плана по дням и билетов, стоп-правила безопасности, таблица снаряжения с дешёвыми вариантами и подсчётом по участникам, бюджет и памятки для обеих групп. Выглядит как горная карта маршрута.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a reusable trip planner for a group; serious where safety matters
+   IDEA a mountain route card: stations on the way up, from December to the summit
+   PICTURE Olympus massif at night-blue with the route climbing through month flags
+   COLOUR night blue #0f2a4a, snow white, signal orange #ff5a1f for stops and warnings, trail yellow #ffc93c
+   TYPE Unbounded (titles) + Golos Text (body), both with Cyrillic
+   LAYOUT hero band over full-width mountain; months as arrow-linked stations; one column below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#0f1a2a,#e8eef6);--soft:light-dark(#5a6678,#9fb0c6);--line:light-dark(#dbe3ee,#22324a);--card:light-dark(#f3f6fa,#111d2e);--blue:#0f2a4a;--or:#ff5a1f;--ye:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin-bottom:8px}
+h3{font-size:18px;font-weight:600}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(#0a1f38,#15406b);color:#f4f7fb;padding-bottom:0}
+.hero p{color:#c9d8ea;max-width:62ch;margin:12px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;white-space:nowrap;font-weight:600}
+.facts b{color:var(--ye)}
+.mtn{display:block;width:100%;height:clamp(200px,30vw,340px);margin-top:18px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:2px solid var(--or)}
+.scroll{overflow-x:auto}
+.sync{margin-left:auto;flex:none;align-self:center;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap;padding-left:12px}
+.sync::before{content:"● ";color:var(--or)}
+.sync[data-ok="1"]::before{color:light-dark(#0b7a4b,#4fd69c)}
+.lead{color:var(--soft);max-width:70ch;margin:0 0 22px}
+.alert{background:color-mix(in srgb,var(--or) 14%,var(--bg));border-left:6px solid var(--or)}
+.alert ul{margin:10px 0 0;padding-left:20px;max-width:80ch}.alert li{margin-bottom:6px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.st{position:relative;padding:18px 26px 20px 18px;border-top:6px solid var(--c)}
+.st:not(:last-child)::after{content:"";position:absolute;top:-17px;right:-12px;width:0;height:0;border:14px solid transparent;border-left:20px solid var(--c);z-index:2}
+.st .when{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;color:var(--c)}
+.st .sub{color:var(--soft);font-size:14px;margin-bottom:10px}
+.st ul{list-style:none;margin:0;padding:0}
+.st li{margin:0 0 10px}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--or)}
+.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.who{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:4px;white-space:nowrap;color:#0f1a2a}
+.w-nl{background:#9fd3ff}.w-ua{background:var(--ye)}.w-all{background:#c6f0d6}
+.prog{margin-top:6px;font-size:14px;color:var(--soft)}
+.prog i{display:block;height:6px;background:var(--line);border-radius:3px;margin-top:4px;overflow:hidden}
+.prog i b{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.days{display:grid;gap:0;border-left:4px dashed var(--or);margin-left:14px}
+.day{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;padding:0 0 22px 22px;position:relative}
+.day::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--or)}
+.day.top::before{background:var(--or)}
+.day .d{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;white-space:nowrap;min-width:5.5em}
+.day .d small{display:block;font-family:"Golos Text";font-weight:600;font-size:14px;color:var(--soft)}
+.day p{margin:0}
+.rules{background:var(--or);color:#1a0b04}
+.rules h2{color:#1a0b04}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:18px}
+.rule{background:#fff3ec;border-radius:12px;padding:16px}
+.rule b{display:block;font-family:Unbounded,sans-serif;font-size:16px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+.ua{background:var(--blue);color:#eef4fb}
+.ua h2,.ua h3{color:#fff}
+.ua .lead{color:#c9d8ea}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 24px}
+.flow span{border-radius:10px;padding:8px 12px;font-weight:600;background:var(--fb);border:1px solid var(--fl)}
+.flow em{font-style:normal;color:var(--fa);font-size:22px;font-weight:800}
+.ua .flow{--fb:rgba(255,255,255,.1);--fl:rgba(255,255,255,.25);--fa:var(--ye)}
+.nl .flow{--fb:var(--card);--fl:var(--line);--fa:var(--or)}
+.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px}
+.uc{border-radius:12px;padding:16px}
+.ua .uc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.nl .uc{background:var(--card);border:1px solid var(--line)}
+.uc ul{margin:8px 0 0;padding-left:18px}.uc li{margin-bottom:6px}
+.ua .uc.warn{border-color:var(--ye);background:rgba(255,201,60,.12)}
+.msg{background:#0a1f38;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:18px;margin-top:22px}
+.msg pre{white-space:pre-wrap;font:15px/1.55 "Golos Text",sans-serif;margin:12px 0 0;color:#eef4fb}
+.btn{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ye);color:#0f1a2a;cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin-bottom:16px}
+footer{color:var(--soft);font-size:14px}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.names label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.names input{font:16px "Golos Text",sans-serif;padding:8px 10px;min-height:44px;width:9em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.names input:focus-visible{outline:2px solid var(--or)}
+.gt{min-width:560px}
+.gt th.c,.gt td.c{text-align:center;width:4.5em}
+.gt th.c{color:var(--ink);font-weight:700;white-space:nowrap}
+.gt input{width:22px;height:22px;accent-color:var(--or);cursor:pointer}
+.gt tr.grp td{font-family:Unbounded,sans-serif;font-weight:600;font-size:15px;background:var(--card);padding-top:12px}
+.gt tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;white-space:nowrap}
+.gt small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.gt tr.o td{background:color-mix(in srgb,var(--ye) 30%,var(--card))}
+.gt tr.ob td:first-child{border-left:4px solid var(--ye);padding-left:10px}
+.gt tfoot tr+tr td{border-top:1px solid var(--line);font-weight:600}
+.gt tbody tr:not(.grp):hover td{background:color-mix(in srgb,var(--or) 8%,transparent)}
+@media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2)::after{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.st::after{display:none}.st{border-top:0;border-left:6px solid var(--c);padding:6px 0 18px 16px}.st:not(:last-child){margin-bottom:6px}.day{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){.prog i b{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Олимп зимой: план для группы</h1>
+    <p>Шаблон для четырёх человек: часть группы едет из Нидерландов, часть из Украины. Сверху вниз: подготовка по месяцам, пример дней и билетов, стоп-правила, вещи, деньги и памятки для обеих групп.</p>
+    <div class="facts">
+      <span>Пример дат: <b>12–15 марта 2027</b></span>
+      <span>Вершина: <b>Сколио 2912 м</b></span>
+      <span>Экстренный номер: <b>112</b></span>
+      <span>Спасательных вертолётов: <b>нет</b></span>
+    </div>
+  </div>
+  <svg class="mtn" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-label="Гора Олимп и маршрут подготовки от декабря до вершины">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a8a"/><stop offset="1" stop-color="#1a3d63"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1fa"/><stop offset="1" stop-color="#9fb9d6"/></linearGradient>
+    </defs>
+    <path d="M0 340 L0 230 L140 170 L260 210 L380 140 L520 190 L640 120 L760 170 L900 110 L1040 180 L1200 140 L1200 340Z" fill="url(#far)" opacity=".7"/>
+    <path d="M0 340 L0 290 L180 250 L330 200 L470 150 L560 110 L640 62 L700 40 L748 70 L800 58 L880 120 L990 180 L1100 220 L1200 250 L1200 340Z" fill="url(#near)"/>
+    <path d="M640 62 L700 40 L748 70 L720 120 L690 95 L660 130 Z" fill="#fff"/>
+    <path d="M700 40 L748 70 L800 58 L880 120 L990 180 L1100 220 L1200 250 L1200 340 L760 340 Z" fill="#0f2a4a" opacity=".22"/>
+    <path d="M90 300 C220 290 260 250 340 232 S470 190 520 160 S620 120 660 92 S690 60 700 44" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-dasharray="12 9" stroke-linecap="round"/>
+    <g font-family="Unbounded,sans-serif" font-weight="800" font-size="18" text-anchor="middle">
+      <g transform="translate(90 300)"><circle r="17" fill="#ffc93c"/><text y="6" fill="#0f1a2a">1</text></g>
+      <g transform="translate(340 232)"><circle r="17" fill="#ffc93c"/><text y="6" fill="#0f1a2a">2</text></g>
+      <g transform="translate(520 160)"><circle r="17" fill="#ffc93c"/><text y="6" fill="#0f1a2a">3</text></g>
+      <g transform="translate(660 92)"><circle r="17" fill="#ffc93c"/><text y="6" fill="#0f1a2a">4</text></g>
+      <g transform="translate(700 30)"><path d="M0 14 L0 -22 L22 -14 L0 -6" fill="#ff5a1f" stroke="#fff" stroke-width="2"/></g>
+    </g>
+  </svg>
+</header>
+
+<nav class="nav"><div class="scroll">
+  <a href="#warn">Важно</a><a href="#months">По месяцам</a><a href="#trip">Дни похода</a><a href="#rules">Правила</a><a href="#gear">Вещи</a><a href="#money">Деньги</a><a href="#nl">Из Нидерландов</a><a href="#ukraine">Из Украины</a><span class="sync" id="sync" role="status">Подключаемся к общим галочкам…</span>
+</div></nav>
+
+<section class="band alert" id="warn">
+  <div class="wrap">
+    <h2>Сначала прочитайте это</h2>
+    <p class="lead" style="margin-bottom:0">Ответ приюта Spilios Agapitos (декабрь 2026) на вопросы о зимнем походе:</p>
+    <ul>
+      <li><b>Зимней комнаты в приюте А нет.</b> Сам приют зимой закрыт, открывается в мае.</li>
+      <li><b>Маршрут Приониа → приют А → Скала зимой не рекомендован:</b> высокий риск лавин.</li>
+      <li><b>В Греции нет спасательных вертолётов.</b> Если что-то случится, помощь может идти часами.</li>
+      <li>Для Сколио зимой приют советует <b>юго-западную сторону, от Врисопулес (KEOAX)</b>. Там есть аварийные укрытия Мигодзидис и Агиос Антониос. Доступ (военная зона?), дорога и состояние укрытий пока уточняются.</li>
+      <li>Прокат кошек, ледорубов и касок: магазин <b>55 Peaks</b> в Литохоро. Там же стоит оставить свой маршрут перед выходом.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="months">
+  <div class="wrap">
+    <h2>Подготовка: 4 станции до горы</h2>
+    <p class="lead">Цифры 1–4 — это флажки на картинке сверху. Галочки общие: их видят все участники (статус — в меню сверху справа). Цветная метка показывает, кто делает.</p>
+    <div class="legend"><span><span class="who w-nl">НЛ</span>едут из Нидерландов</span><span><span class="who w-ua">УКР</span>едут из Украины</span><span><span class="who w-all">Все</span>вся группа</span></div>
+    <div class="route" id="route"></div>
+  </div>
+</section>
+
+<section class="band" id="trip" style="background:var(--card)">
+  <div class="wrap two">
+    <div>
+      <h2>Пример: 4 дня в Греции</h2>
+      <p class="lead">Точный маршрут зависит от ответа про юго-западную сторону. Схема дней остаётся такой: прилёт, подход к укрытию, штурм, запасной день и вылет.</p>
+      <div class="days" id="days"></div>
+    </div>
+    <div>
+      <h3>Пример билетов (цены на 10 декабря 2026)</h3>
+      <table class="stack" style="margin-top:10px">
+        <thead><tr><th>Рейс</th><th>Когда</th><th class="n">Цена</th></tr></thead>
+        <tbody>
+          <tr><td>Transavia Амстердам → Салоники</td><td>пт 12 мар, 09:00 → 12:50</td><td class="n">€94</td></tr>
+          <tr><td>Air Serbia Салоники → Белград → Амстердам (ручная кладь включена)</td><td>пн 15 мар, 16:05 → 20:20</td><td class="n">€121</td></tr>
+          <tr><td>Дешевле, но без запасного утра: Transavia Салоники → Амстердам</td><td>пн 15 мар, 13:40 → 15:55</td><td class="n">€54</td></tr>
+          <tr><td>Группа из Украины</td><td>сначала едет в Нидерланды и летит вместе со всеми, или летит из Польши отдельно</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Цены лоукостеров растут ближе к дате. Цена без багажа: ледоруб и кошки в ручную кладь нельзя, нужен один сдаваемый чемодан на двоих.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rules" id="rules">
+  <div class="wrap">
+    <h2>Стоп-правила: не обсуждаются на горе</h2>
+    <div class="rgrid">
+      <div class="rule"><b>Время разворота</b>Решите заранее, например 12:00, и разворачивайтесь, где бы вы ни были. Ночь на горе зимой опаснее любого подъёма.</div>
+      <div class="rule"><b>Свежий снег больше 30 см</b>Выпал за последние 2–3 дня? Выше укрытия не идёте: лавины.</div>
+      <div class="rule"><b>Ветер больше 50 км/ч или туман</b>На вершину не идёте. Смотрите mountain-forecast.com и meteo.gr.</div>
+      <div class="rule"><b>Без вертолёта ошибаться нельзя</b>Помощь может идти часами. Сомневаетесь — разворачивайтесь.</div>
+      <div class="rule"><b>Одному плохо — спускаются все</b>Никого не оставлять одного. Темп задаёт самый медленный.</div>
+      <div class="rule"><b>Хронические болезни</b>Например, астма: заранее к врачу, лекарства в двух экземплярах во внутреннем кармане. Первые симптомы — сразу вниз.</div>
+      <div class="rule"><b>Маршрут оставить внизу</b>В 55 Peaks, хозяину жилья и родным: куда идёте и когда вернётесь.</div>
+      <div class="rule"><b>Офлайн-карты</b>Mapy.cz и GPX-треки. Зимой тропу не видно.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gear">
+  <div class="wrap">
+    <h2>Снаряжение: у кого что уже есть</h2>
+    <p class="lead">Отметьте галочкой, если у участника вещь уже есть. Цены за дешёвый вариант (б/у, Lidl, Action, аренда), под каждой вещью написано, где её взять. Обязательное с нуля ≈ €370 на человека. Жёлтый блок — вещи, которые помогут, но без них можно. Не экономим на ботинках, перчатках, фонаре и очках. Кошки, ледоруб и каску б/у не берём, только аренда. Имена участников можно вписать.</p>
+    <div class="names" id="names"></div>
+    <div class="scroll"><table class="gt" id="gt"></table></div>
+    <p class="note">Общие вещи нужны одни на всю группу: отметьте, кто их везёт. Галочки и имена видят все участники.</p>
+  </div>
+</section>
+
+<section class="band" id="money" style="background:var(--card)">
+  <div class="wrap">
+    <div style="max-width:760px">
+      <h2>Деньги без вещей</h2>
+      <p class="lead">На одного человека, по примеру дат выше. Точные цены только у билетов, остальное ориентир.</p>
+      <table class="stack">
+        <thead><tr><th>Расход</th><th class="n">Из Нидерландов</th><th class="n">Из Украины</th></tr></thead>
+        <tbody id="budT"></tbody>
+      </table>
+      <p class="note">Для группы из Украины заложен автобус Украина ↔ Нидерланды туда и обратно; точная цена зависит от перевозчика и города. Если они ночуют у друзей в Нидерландах, хостел там не нужен.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band nl" id="nl">
+  <div class="wrap">
+    <h2>Для тех, кто едет из Нидерландов</h2>
+    <div class="flow"><span>ваш город</span><em>→</em><span>поезд NS</span><em>→</em><span>Схипхол</span><em>→</em><span>Салоники</span><em>→</em><span>Литохоро</span></div>
+    <div class="ucards">
+      <div class="uc"><h3>Документы</h3><ul><li>Паспорт и нидерландский документ о статусе. Для тех, у кого временная защита как у граждан Украины: украинский биометрический паспорт и W-документ или наклейка.</li><li>Поездка на несколько дней внутри Шенгена на статус не влияет.</li></ul></div>
+      <div class="uc"><h3>Дорога до аэропорта</h3><ul><li>Рейс в 09:00 — можно успеть на первый утренний поезд, хостел у аэропорта не обязателен. Проверьте в приложении NS.</li><li>Онлайн-регистрация у Transavia и Air Serbia заранее.</li></ul></div>
+      <div class="uc"><h3>Работа и время</h3><ul><li>Нужно 2 выходных: пятница и понедельник.</li><li>Вечером в понедельник вы уже дома.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ua" id="ukraine">
+  <div class="wrap">
+    <h2>Для тех, кто едет из Украины</h2>
+    <p class="lead">Если это первая поездка за границу, всё по шагам. Внизу готовое сообщение, его можно скопировать и отправить.</p>
+    <div class="flow"><span>ваш город</span><em>→</em><span>автобус ~1,5–2 суток</span><em>→</em><span>Нидерланды, к четвергу</span><em>→</em><span>вся группа: Амстердам</span><em>→</em><span>Салоники</span></div>
+    <div class="ucards">
+      <div class="uc warn"><h3>Если вы служите</h3><ul><li>Обычный отпуск не даёт права выехать за границу.</li><li>Нужен <b>приказ командира</b> с разрешением на выезд и отметка о выезде за кордон в <b>отпускном билете</b>.</li><li>Без этого билеты не покупать: на границе развернут, а самовольный выезд — уголовное дело.</li><li>Отпуск должен покрывать и дорогу: примерно 10–11 дней.</li></ul></div>
+      <div class="uc"><h3>Мужчины 18–22 лет</h3><ul><li>Выезд разрешён (правило с августа 2025).</li><li>Нужен актуальный военный учёт: электронный документ в «Резерв+».</li><li>Перед покупкой билетов и за месяц до поездки проверьте, не поменялись ли правила.</li></ul></div>
+      <div class="uc"><h3>Документы</h3><ul><li><b>Биометрический</b> загранпаспорт, действующий минимум 3 месяца после возвращения.</li><li>Распечатки: билеты туда и обратно, бронь жилья, страховка. На границе ЕС могут спросить.</li><li>Немного наличных евро (~€100) и карта, которая работает за границей.</li></ul></div>
+      <div class="uc"><h3>Лоукостеры: как не попасть на штраф</h3><ul><li><b>Онлайн-регистрация</b> заранее. У Ryanair регистрация в аэропорту стоит ~€55.</li><li>Бесплатно обычно только маленькая сумка под сиденье. Рюкзак больше — доплата.</li><li>Жидкости в ручной клади до 100 мл. Газ для горелки в самолёт нельзя, покупаем в Греции.</li></ul></div>
+      <div class="uc"><h3>В Греции</h3><ul><li>Деньги — евро, почти везде можно платить картой.</li><li>Экстренная помощь: <b>112</b>.</li><li>Связь: роуминг у своего оператора или eSIM на ЕС.</li></ul></div>
+      <div class="uc"><h3>Что взять своё</h3><ul><li>Кошки, ледоруб, спальник — если есть свои.</li><li>Ботинки, в которых уже ходили, а не новые.</li><li>Термос и фонарь с запасными батарейками.</li></ul></div>
+    </div>
+    <div class="msg">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h3>Сообщение для группы из Украины</h3><button class="btn" id="copy" type="button">Скопировать</button></div>
+      <pre id="msgT">Привет! План по Олимпу.
+Пример дат: пятница 12 – понедельник 15 марта 2027. Сначала вы приезжаете к нам в Нидерланды до четверга 11 марта. В пятницу утром все вместе летим из Амстердама в Салоники, обратно в понедельник.
+
+Что сделать сейчас:
+1. Если служишь — узнай у командира, реально ли отпуск на ~10–11 дней С РАЗРЕШЕНИЕМ на выезд за границу (приказ + отметка в отпускном билете). Без этого билеты не покупаем.
+2. Если тебе 18–22 — проверь военный учёт в «Резерв+».
+3. Проверьте загранпаспорта: биометрические и действуют минимум 3 месяца после поездки.
+4. Посмотрите автобус Украина → Нидерланды к четвергу и обратно после понедельника.
+
+Денег без снаряжения ≈ €790 на человека вместе с дорогой до Нидерландов.
+Вещи: на странице есть список с дешёвыми вариантами. Напишите, что у вас уже есть.
+
+Правило: в назначенное время разворачиваемся, где бы ни были. Решение идти на вершину принимаем на месте по погоде.</pre>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Проверено в декабре 2026: приют Spilios Agapitos зимой закрыт (откроется 8 мая 2027), зимней комнаты нет; цены на билеты взяты 10 декабря 2026. Правила выезда из Украины меняются: проверяйте перед покупкой билетов.</div></footer>
+
+<script>
+{
+const M=[
+ {c:"#ff5a1f",when:"Декабрь",sub:"решения и билеты",it:[
+  ["all","Уточнить маршрут: юго-западная сторона Сколио, доступ, укрытия, лавины"],
+  ["ua","Если служите: спросить у командира отпуск с выездом за границу"],
+  ["ua","Проверить биометрические загранпаспорта"],
+  ["ua","18–22 лет: военный учёт в «Резерв+» в порядке"],
+  ["nl","Взять выходные в пятницу и понедельник"],
+  ["all","Купить билеты (служащим только после разрешения)"],
+  ["ua","Найти автобус в Нидерланды к четвергу и обратно"],
+  ["all","Отметить в таблице, у кого какие вещи уже есть"]]},
+ {c:"#ffc93c",when:"Январь",sub:"вещи и тренировки",it:[
+  ["ua","Купить дорогу Украина ↔ Нидерланды"],
+  ["all","Найти жёсткие ботинки (B2) и сразу начать разнашивать"],
+  ["all","Написать в 55 Peaks про аренду кошек, ледоруба и каски"],
+  ["all","Оформить страховку, которая покрывает зимние горы"],
+  ["all","Смотреть видео: самозадержание ледорубом, ходьба в кошках"],
+  ["all","Тренировки 3 раза в неделю: лестницы и холмы с рюкзаком 10–12 кг"]]},
+ {c:"#6fb6ff",when:"Февраль",sub:"бронь и проверки",it:[
+  ["all","У кого хронические болезни — к врачу, запасные лекарства"],
+  ["all","Забронировать жильё у подножия"],
+  ["nl","Решить, где ночует группа из Украины"],
+  ["ua","Ещё раз проверить правила выезда из Украины"],
+  ["all","Скачать офлайн-карты Mapy.cz и GPX-треки"],
+  ["all","Собрать вещи по списку и проверить, что всё на месте"]]},
+ {c:"#4fd69c",when:"Неделя до",sub:"последние проверки",it:[
+  ["all","Каждый день смотреть погоду: mountain-forecast.com, meteo.gr"],
+  ["all","Следить за свежим снегом: больше 30 см — меняем план"],
+  ["all","Онлайн-регистрация на рейсы, распечатать документы"],
+  ["all","Скинуть родным маршрут и даты"]]}
+];
+const W={nl:["w-nl","НЛ"],ua:["w-ua","УКР"],all:["w-all","Все"]};
+const K="olympT1";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
+const route=document.getElementById("route");
+route.innerHTML=M.map((m,i)=>`<div class="st" style="--c:${m.c}"><div class="when">${i+1}. ${m.when}</div><div class="sub">${m.sub}</div><ul>${m.it.map((t,j)=>`<li><label class="chk"><input type="checkbox" id="c${i}_${j}" ${S["c"+i+"_"+j]?"checked":""}><span><span class="who ${W[t[0]][0]}">${W[t[0]][1]}</span>${t[1]}</span></label></li>`).join("")}</ul><div class="prog" id="p${i}"></div></div>`).join("");
+const upd=()=>{M.forEach((m,i)=>{const n=m.it.filter((t,j)=>S["c"+i+"_"+j]).length;document.getElementById("p"+i).innerHTML=`Готово ${n} из ${m.it.length}<i><b style="width:${n/m.it.length*100}%"></b></i>`})};
+route.addEventListener("change",e=>{const c=e.target;if(!c.id)return;S[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}upd();sync(c.id,{v:c.checked})});
+upd();
+
+const D=[
+ ["День 1","прилёт","Прилёт в Салоники днём. Поезд или такси к подножию, покупаем газ и еду, оставляем маршрут в 55 Peaks. Ночь внизу.",0],
+ ["День 2","подход","Подъём к укрытию по выбранному маршруту. После обеда тренируем самозадержание ледорубом на склоне с пологим выкатом. Ночь в укрытии.",0],
+ ["День 3","штурм","Выход затемно с фонарями. Разворот в назначенное время, где бы вы ни были. Ночь в укрытии.",1],
+ ["День 4","запас, вылет","Если накануне была непогода — короткая попытка утром с ранним разворотом. Потом спуск и такси в аэропорт.",0]];
+document.getElementById("days").innerHTML=D.map(d=>`<div class="day${d[3]?" top":""}"><div class="d">${d[0]}<small>${d[1]}</small></div><p>${d[2]}</p></div>`).join("");
+
+const GP=[
+ ["Обувь и железо",[["boots","Жёсткие ботинки B2 (под кошки)","б/у на Vinted/Marktplaats (Scarpa, La Sportiva, Lowa) или аренда. Мерить с толстым носком",80],["rent","Кошки, ледоруб, каска","аренда в 55 Peaks, Литохоро. Б/у не брать",40]]],
+ ["Одежда",[["base","Термобельё, верх и низ","Lidl, Decathlon",15],["fleece","Флиска","б/у или Decathlon",10],["down","Тёплая куртка: пух, синтепон или зимняя","из дома или б/у",30],["shell","Непромокаемая куртка (можно горнолыжную)","из дома или б/у",20],["skip","Горнолыжные штаны (вместо двух пар)","из дома или б/у",25],["hat","Шапка и баф","из дома, Action",8],["glov","Перчатки: тонкие, тёплые и запасная пара","горнолыжные в Decathlon, тонкие в Action",25],["socks","Шерстяные носки, 3 пары","Lidl, Action",10]]],
+ ["Глаза, кожа, здоровье",[["sun","Солнечные очки, категория 3–4","Decathlon",10],["spf","Крем SPF 50 и гигиеничка","Kruidvat, Action",6],["meds","Личная аптечка и свои лекарства","аптека",5]]],
+ ["Сон и рюкзак",[["pack","Рюкзак 40–50 л","б/у или у знакомых",25],["bag","Спальник, комфорт −5…−10 °C","б/у (смотреть «comfort» на бирке, не «extreme») или аренда",50],["lamp","Налобный фонарь и запасные батарейки","Action, Decathlon",8],["bottle","Две бутылки по 1 л (на ночь в спальник)","из дома",2]]]];
+const GO=[["poles","Треккинговые палки","одолжить или б/у. Сильно берегут колени на спуске",10],["goggle","Горнолыжная маска","б/у. Хватит 1–2 на группу, на сильный ветер",10],["gait","Гамаши","не нужны, если у штанов есть «юбка» над ботинком",10],["mat","Коврик","Action, Decathlon. Нужен, если в укрытии нет нар",10],["warm","Химические грелки для рук и ног","Action",5],["seat","Сидушка из пенки","Action, Decathlon",3]];
+const GS=[["stove","Горелка и кастрюля","одолжить или б/у","€25"],["gas","Газ","купить в Литохоро: в самолёт нельзя","€8"],["aid","Групповая аптечка и 4 спасательных одеяла","аптека, Action","€20"],["power","Большой пауэрбанк","у кого есть","€15"],["thermos","Термос, один на группу","из дома","из дома"],["aval","Лавинный набор: датчик, лопата, щуп","аренда. Очень советую: зимой на Олимпе есть риск лавин","прокат"]];
+const SY={db:null},NT={};
+const stat=document.getElementById("sync");
+const setStat=(t,ok)=>{stat.textContent=t;stat.dataset.ok=ok?"1":"0"};
+const sync=async(id,obj)=>{if(!SY.db)return;try{await SY.db.doc("ticks/"+id).set(Object.assign({id},obj))}catch(e){setStat("Не сохранилось: у вас нет права на запись",false)}};
+const KG="olympT1g",KN="olympT1n";let GG={},NN=["Участник 1","Участник 2","Участник 3","Участник 4"];
+try{GG=JSON.parse(localStorage.getItem(KG)||"{}")||{};const n=JSON.parse(localStorage.getItem(KN)||"null");if(Array.isArray(n)&&n.length===4)NN=n.map(String)}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALL=GP.flatMap(g=>g[1]);
+const nmBox=document.getElementById("names"),gt=document.getElementById("gt");
+nmBox.innerHTML=NN.map((n,p)=>`<label>Участник ${p+1}<input id="nm${p}" type="text" maxlength="14" value="${esc(n)}"></label>`).join("");
+const cells=(fn)=>NN.map((n,p)=>`<td class="c">${fn(n,p)}</td>`).join("");
+const ckRow=(it,cl)=>`<tr${cl?` class="${cl}"`:""}><td>${it[1]}<small>${it[2]}</small></td><td class="n">€${it[3]}</td>${cells((n,p)=>{const id="g_"+it[0]+"_"+p;return `<input type="checkbox" id="${id}" aria-label="${esc(n)}: ${it[1]}" ${GG[id]?"checked":""}>`})}</tr>`;
+let body="";
+GP.forEach(g=>{body+=`<tr class="grp"><td colspan="6">${g[0]}</td></tr>`;g[1].forEach(it=>{body+=ckRow(it,"")})});
+body+=`<tr class="grp o"><td colspan="6">Полезно, но не обязательно</td></tr>`;
+GO.forEach(it=>{body+=ckRow(it,"ob")});
+body+=`<tr class="grp"><td colspan="6">Общее на группу: кто везёт</td></tr>`;
+GS.forEach(it=>{body+=`<tr><td>${it[1]}<small>${it[2]}</small></td><td class="n">${it[3]}</td>${cells((n,p)=>`<input type="radio" name="s_${it[0]}" id="s_${it[0]}_${p}" aria-label="${esc(n)} везёт: ${it[1]}" ${GG["s_"+it[0]]===p?"checked":""}>`)}</tr>`});
+gt.innerHTML=`<thead><tr><th>Вещь и где дёшево</th><th class="n">≈ €</th>${NN.map((n,p)=>`<th class="c" id="th${p}">${esc(n)}</th>`).join("")}</tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="2">Обязательное: докупить</td>${NN.map((n,p)=>`<td class="c" id="ft${p}"></td>`).join("")}</tr><tr><td colspan="2">Полезное: докупить</td>${NN.map((n,p)=>`<td class="c" id="fo${p}"></td>`).join("")}</tr></tfoot>`;
+const lft=(list,p)=>{const left=list.filter(it=>!GG["g_"+it[0]+"_"+p]);return `€${left.reduce((a,it)=>a+it[3],0)}<small>${left.length} шт.</small>`};
+const foot=()=>NN.forEach((n,p)=>{document.getElementById("ft"+p).innerHTML=lft(ALL,p);document.getElementById("fo"+p).innerHTML=lft(GO,p)});
+const saveG=()=>{try{localStorage.setItem(KG,JSON.stringify(GG));localStorage.setItem(KN,JSON.stringify(NN))}catch(e){}};
+gt.addEventListener("change",e=>{const t=e.target;if(t.type==="checkbox"){GG[t.id]=t.checked;sync(t.id,{v:t.checked})}else if(t.type==="radio"){const m=t.id.match(/^s_(\w+)_(\d)$/);if(m){GG["s_"+m[1]]=+m[2];sync("s_"+m[1],{v:+m[2]})}}saveG();foot()});
+nmBox.addEventListener("input",e=>{const p=+e.target.id.slice(2);NN[p]=e.target.value.trim()||("Участник "+(p+1));document.getElementById("th"+p).textContent=NN[p];saveG();clearTimeout(NT[p]);NT[p]=setTimeout(()=>sync("nm"+p,{n:NN[p]}),700)});
+foot();
+
+const applyAll=docs=>{const T={};docs.forEach(d=>{const x=d.data()||{};const id=x.id||d.id;if(id)T[id]=x});
+ M.forEach((m,i)=>m.it.forEach((t,j)=>{const id="c"+i+"_"+j,v=!!(T[id]&&T[id].v);S[id]=v;const el=document.getElementById(id);if(el)el.checked=v}));upd();
+ ALL.concat(GO).forEach(it=>NN.forEach((n,p)=>{const id="g_"+it[0]+"_"+p,v=!!(T[id]&&T[id].v);GG[id]=v;const el=document.getElementById(id);if(el)el.checked=v}));
+ GS.forEach(it=>{const k="s_"+it[0],v=T[k]?T[k].v:undefined;NN.forEach((n,p)=>{const el=document.getElementById(k+"_"+p);if(el)el.checked=(v===p)});if(typeof v==="number")GG[k]=v;else delete GG[k]});
+ [0,1,2,3].forEach(p=>{const x=T["nm"+p];if(x&&typeof x.n==="string"&&x.n.trim()){NN[p]=x.n.slice(0,14);document.getElementById("th"+p).textContent=NN[p];const inp=document.getElementById("nm"+p);if(document.activeElement!==inp)inp.value=NN[p]}});
+ foot()};
+(async()=>{const to=setTimeout(()=>setStat("Нет связи: галочки пока только в этом браузере",false),10000);
+ let db=null;try{if(window.claude&&claude.use)db=await claude.use("db")}catch(e){}
+ if(!db){clearTimeout(to);setStat("Галочки пока сохраняются только в этом браузере",false);return}
+ SY.db=db;
+ db.collection("ticks").onSnapshot(snap=>{clearTimeout(to);if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;applyAll(snap.docs);setStat("Общие галочки: видят все участники",true)},err=>{clearTimeout(to);SY.db=null;setStat("Нет доступа к общим галочкам",false)});
+})();
+
+const B=[["Самолёт (пример)","€215","€215"],["Багаж (чемодан на двоих)","~€50","~€50"],["Поезд NS до аэропорта / автобус Украина ↔ Нидерланды + NS","~€46","~€250"],["Жильё внизу","~€60","~€60"],["Поезд и такси в Греции","~€40","~€40"],["Еда и газ","~€110","~€110"],["Страховка с покрытием зимних гор","~€60","~€60"]];
+document.getElementById("budT").innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td class="n">${b[2]}</td></tr>`).join("")+`<tr class="tot"><td>Итого</td><td class="n">≈ €580</td><td class="n">≈ €790</td></tr>`;
+
+const cb=document.getElementById("copy");
+cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("msgT").textContent);cb.textContent="Скопировано"}catch(e){cb.textContent="Выделите текст и скопируйте вручную"}setTimeout(()=>cb.textContent="Скопировать",2500)});
+}
+</script>
+</body>
+</html>
