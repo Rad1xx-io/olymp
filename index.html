@@ -104,6 +104,7 @@ footer{color:var(--soft);font-size:14px}
 .gt input{width:22px;height:22px;accent-color:var(--or);cursor:pointer}
 .gt tr.grp td{font-family:Unbounded,sans-serif;font-weight:600;font-size:15px;background:var(--card);padding-top:12px}
 .gt tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0;white-space:nowrap}
+.uah{display:block;font-weight:400;color:var(--soft);font-size:13px;white-space:nowrap}
 .gt small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .gt tr.o td{background:color-mix(in srgb,var(--ye) 30%,var(--card))}
 .gt tr.ob td:first-child{border-left:4px solid var(--ye);padding-left:10px}
@@ -189,10 +190,10 @@ footer{color:var(--soft);font-size:14px}
       <table class="stack" style="margin-top:10px">
         <thead><tr><th>Рейс</th><th>Когда</th><th class="n">Цена</th></tr></thead>
         <tbody>
-          <tr><td>Transavia Амстердам → Салоники</td><td>пт 12 мар, 09:00 → 12:50</td><td class="n">€94</td></tr>
-          <tr><td>Air Serbia Салоники → Белград → Амстердам (ручная кладь включена)</td><td>пн 15 мар, 16:05 → 20:20</td><td class="n">€121</td></tr>
-          <tr><td>Дешевле, но без запасного утра: Transavia Салоники → Амстердам</td><td>пн 15 мар, 13:40 → 15:55</td><td class="n">€54</td></tr>
-          <tr><td>Группа из Украины: Wizz Air Будапешт → Салоники, туда и обратно (цена на 12 декабря 2026)</td><td>пт 12 мар, 13:10 → 15:50</td><td class="n">€104</td></tr>
+          <tr><td>Transavia Амстердам → Салоники</td><td>пт 12 мар, 09:00 → 12:50</td><td class="n">€94<small class="uah">≈ 4 610 грн</small></td></tr>
+          <tr><td>Air Serbia Салоники → Белград → Амстердам (ручная кладь включена)</td><td>пн 15 мар, 16:05 → 20:20</td><td class="n">€121<small class="uah">≈ 5 930 грн</small></td></tr>
+          <tr><td>Дешевле, но без запасного утра: Transavia Салоники → Амстердам</td><td>пн 15 мар, 13:40 → 15:55</td><td class="n">€54<small class="uah">≈ 2 650 грн</small></td></tr>
+          <tr><td>Группа из Украины: Wizz Air Будапешт → Салоники, туда и обратно (цена на 12 декабря 2026)</td><td>пт 12 мар, 13:10 → 15:50</td><td class="n">€104<small class="uah">≈ 5 100 грн</small></td></tr>
         </tbody>
       </table>
       <p class="note">Встречаемся в аэропорту Салоник: группа из Нидерландов прилетает в 12:50, группа из Украины в 15:50. Из Польши в марте прямых рейсов в Салоники нет. Цены лоукостеров растут ближе к дате. Цена без багажа: ледоруб и кошки в ручную кладь нельзя, нужен один сдаваемый чемодан на двоих.</p>
@@ -219,7 +220,7 @@ footer{color:var(--soft);font-size:14px}
 <section class="band" id="gear">
   <div class="wrap">
     <h2>Снаряжение: у кого что уже есть</h2>
-    <p class="lead">Отметьте галочкой, если у участника вещь уже есть. Цены за дешёвый вариант (б/у, Lidl, Action, аренда), под каждой вещью написано, где её взять. Обязательное с нуля ≈ €370 на человека. Жёлтый блок — вещи, которые помогут, но без них можно. Не экономим на ботинках, перчатках, фонаре и очках. Кошки, ледоруб и каску б/у не берём, только аренда. Имена участников можно вписать.</p>
+    <p class="lead">Отметьте галочкой, если у участника вещь уже есть. Цены за дешёвый вариант (б/у, Lidl, Action, аренда), под каждой вещью написано, где её взять. Обязательное с нуля ≈ €325 (≈ 15 900 грн) на человека. Жёлтый блок — вещи, которые помогут, но без них можно. Не экономим на ботинках, перчатках, фонаре и очках. Кошки, ледоруб и каску б/у не берём, только аренда. Имена участников можно вписать.</p>
     <div class="names" id="names"></div>
     <div class="scroll"><table class="gt" id="gt"></table></div>
     <p class="note">Общие вещи нужны одни на всю группу: отметьте, кто их везёт. Галочки и имена видят все участники.</p>
@@ -230,7 +231,7 @@ footer{color:var(--soft);font-size:14px}
   <div class="wrap">
     <div style="max-width:760px">
       <h2>Деньги без вещей</h2>
-      <p class="lead">На одного человека, по примеру дат выше. Точные цены только у билетов, остальное ориентир.</p>
+      <p class="lead">На одного человека, по примеру дат выше. Точные цены только у билетов, остальное ориентир. Гривны по курсу НБУ на 14 декабря 2026: 1 € ≈ 49 грн.</p>
       <table class="stack">
         <thead><tr><th>Расход</th><th class="n">Из Нидерландов</th><th class="n">Из Украины</th></tr></thead>
         <tbody id="budT"></tbody>
@@ -318,10 +319,10 @@ const D=[
 document.getElementById("days").innerHTML=D.map(d=>`<div class="day${d[3]?" top":""}"><div class="d">${d[0]}<small>${d[1]}</small></div><p>${d[2]}</p></div>`).join("");
 
 const GP=[
- ["Обувь и железо",[["boots","Жёсткие ботинки B2 (под кошки)","б/у на Vinted/Marktplaats (Scarpa, La Sportiva, Lowa) или аренда. Мерить с толстым носком",80],["rent","Кошки, ледоруб, каска","аренда в 55 Peaks, Литохоро. Б/у не брать",40]]],
- ["Одежда",[["base","Термобельё, верх и низ","Lidl, Decathlon",15],["fleece","Флиска","б/у или Decathlon",10],["down","Тёплая куртка: пух, синтепон или зимняя","из дома или б/у",30],["shell","Непромокаемая куртка (можно горнолыжную)","из дома или б/у",20],["skip","Горнолыжные штаны (вместо двух пар)","из дома или б/у",25],["hat","Шапка и баф","из дома, Action",8],["glov","Перчатки: тонкие, тёплые и запасная пара","горнолыжные в Decathlon, тонкие в Action",25],["socks","Шерстяные носки, 3 пары","Lidl, Action",10]]],
- ["Глаза, кожа, здоровье",[["sun","Солнечные очки, категория 3–4","Decathlon",10],["spf","Крем SPF 50 и гигиеничка","Kruidvat, Action",6],["meds","Личная аптечка и свои лекарства","аптека",5]]],
- ["Сон и рюкзак",[["pack","Рюкзак 40–50 л","б/у или у знакомых",25],["bag","Спальник, комфорт −5…−10 °C","б/у (смотреть «comfort» на бирке, не «extreme») или аренда",50],["lamp","Налобный фонарь и запасные батарейки","Action, Decathlon",8],["bottle","Две бутылки по 1 л (на ночь в спальник)","из дома",2]]]];
+ ["Обувь и железо",[["boots","Жёсткие ботинки B2 (под кошки)","б/у на Vinted/Marktplaats/OLX (Scarpa, La Sportiva, Lowa) или аренда. Мерить с толстым носком",80],["rent","Кошки, ледоруб, каска","аренда в 55 Peaks, Литохоро. Б/у не брать",40]]],
+ ["Одежда",[["base","Термобельё, верх и низ","Lidl, Decathlon",15],["fleece","Тёплый свитер или флиска","из дома: шерсть или флис, не хлопок",5],["down","Зимняя или горнолыжная куртка: тёплая и не продувается","из дома или б/у (OLX, Vinted). Одна куртка вместо двух",30],["skip","Горнолыжные штаны (вместо двух пар)","из дома, одолжить или б/у",25],["hat","Шапка и баф","из дома, Action",5],["glov","Перчатки: тонкие, тёплые и запасная пара","горнолыжные в Decathlon, тонкие в Action",25],["socks","Шерстяные носки, 3 пары","Lidl, Action",10]]],
+ ["Глаза, кожа, здоровье",[["sun","Солнечные очки, категория 3–4","Action, Pepco, Decathlon. Категория 3 или 4 на бирке обязательно",5],["spf","Крем SPF 50 и гигиеничка","Kruidvat, Action",6],["meds","Личная аптечка и свои лекарства","аптека",5]]],
+ ["Сон и рюкзак",[["pack","Рюкзак 40–50 л","одолжить у знакомых или б/у",15],["bag","Спальник, комфорт −5…−10 °C","б/у (смотреть «comfort» на бирке, не «extreme») или аренда",50],["lamp","Налобный фонарь и запасные батарейки","Action, Decathlon",8],["bottle","Две бутылки по 1 л (на ночь в спальник)","из дома",2]]]];
 const GO=[["poles","Треккинговые палки","одолжить или б/у. Сильно берегут колени на спуске",10],["goggle","Горнолыжная маска","б/у. Хватит 1–2 на группу, на сильный ветер",10],["gait","Гамаши","не нужны, если у штанов есть «юбка» над ботинком",10],["mat","Коврик","Action, Decathlon. Нужен, если в укрытии нет нар",10],["warm","Химические грелки для рук и ног","Action",5],["seat","Сидушка из пенки","Action, Decathlon",3]];
 const GS=[["stove","Горелка и кастрюля","одолжить или б/у","€25"],["gas","Газ","купить в Литохоро: в самолёт нельзя","€8"],["aid","Групповая аптечка и 4 спасательных одеяла","аптека, Action","€20"],["power","Большой пауэрбанк","у кого есть","€15"],["thermos","Термос, один на группу","из дома","из дома"],["aval","Лавинный набор: датчик, лопата, щуп","аренда. Очень советую: зимой на Олимпе есть риск лавин","прокат"]];
 const SY={db:null},NT={};
@@ -335,15 +336,17 @@ const ALL=GP.flatMap(g=>g[1]);
 const nmBox=document.getElementById("names"),gt=document.getElementById("gt");
 nmBox.innerHTML=NN.map((n,p)=>`<label>Участник ${p+1}<input id="nm${p}" type="text" maxlength="14" value="${esc(n)}"></label>`).join("");
 const cells=(fn)=>NN.map((n,p)=>`<td class="c">${fn(n,p)}</td>`).join("");
-const ckRow=(it,cl)=>`<tr${cl?` class="${cl}"`:""}><td>${it[1]}<small>${it[2]}</small></td><td class="n">€${it[3]}</td>${cells((n,p)=>{const id="g_"+it[0]+"_"+p;return `<input type="checkbox" id="${id}" aria-label="${esc(n)}: ${it[1]}" ${GG[id]?"checked":""}>`})}</tr>`;
+const RATE=49,U=e=>`<small class="uah">≈ ${(Math.round(e*RATE/10)*10).toLocaleString("ru-RU")} грн</small>`;
+const BU=v=>{const m=String(v).match(/€(\d+)/);return v+(m?U(+m[1]):"")};
+const ckRow=(it,cl)=>`<tr${cl?` class="${cl}"`:""}><td>${it[1]}<small>${it[2]}</small></td><td class="n">€${it[3]}${U(it[3])}</td>${cells((n,p)=>{const id="g_"+it[0]+"_"+p;return `<input type="checkbox" id="${id}" aria-label="${esc(n)}: ${it[1]}" ${GG[id]?"checked":""}>`})}</tr>`;
 let body="";
 GP.forEach(g=>{body+=`<tr class="grp"><td colspan="6">${g[0]}</td></tr>`;g[1].forEach(it=>{body+=ckRow(it,"")})});
 body+=`<tr class="grp o"><td colspan="6">Полезно, но не обязательно</td></tr>`;
 GO.forEach(it=>{body+=ckRow(it,"ob")});
 body+=`<tr class="grp"><td colspan="6">Общее на группу: кто везёт</td></tr>`;
-GS.forEach(it=>{body+=`<tr><td>${it[1]}<small>${it[2]}</small></td><td class="n">${it[3]}</td>${cells((n,p)=>`<input type="radio" name="s_${it[0]}" id="s_${it[0]}_${p}" aria-label="${esc(n)} везёт: ${it[1]}" ${GG["s_"+it[0]]===p?"checked":""}>`)}</tr>`});
-gt.innerHTML=`<thead><tr><th>Вещь и где дёшево</th><th class="n">≈ €</th>${NN.map((n,p)=>`<th class="c" id="th${p}">${esc(n)}</th>`).join("")}</tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="2">Обязательное: докупить</td>${NN.map((n,p)=>`<td class="c" id="ft${p}"></td>`).join("")}</tr><tr><td colspan="2">Полезное: докупить</td>${NN.map((n,p)=>`<td class="c" id="fo${p}"></td>`).join("")}</tr></tfoot>`;
-const lft=(list,p)=>{const left=list.filter(it=>!GG["g_"+it[0]+"_"+p]);return `€${left.reduce((a,it)=>a+it[3],0)}<small>${left.length} шт.</small>`};
+GS.forEach(it=>{body+=`<tr><td>${it[1]}<small>${it[2]}</small></td><td class="n">${it[3]}${/^€\d+$/.test(it[3])?U(+it[3].slice(1)):""}</td>${cells((n,p)=>`<input type="radio" name="s_${it[0]}" id="s_${it[0]}_${p}" aria-label="${esc(n)} везёт: ${it[1]}" ${GG["s_"+it[0]]===p?"checked":""}>`)}</tr>`});
+gt.innerHTML=`<thead><tr><th>Вещь и где дёшево</th><th class="n">≈ € / грн</th>${NN.map((n,p)=>`<th class="c" id="th${p}">${esc(n)}</th>`).join("")}</tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="2">Обязательное: докупить</td>${NN.map((n,p)=>`<td class="c" id="ft${p}"></td>`).join("")}</tr><tr><td colspan="2">Полезное: докупить</td>${NN.map((n,p)=>`<td class="c" id="fo${p}"></td>`).join("")}</tr></tfoot>`;
+const lft=(list,p)=>{const left=list.filter(it=>!GG["g_"+it[0]+"_"+p]);const t=left.reduce((a,it)=>a+it[3],0);return `€${t}${U(t)}<small>${left.length} шт.</small>`};
 const foot=()=>NN.forEach((n,p)=>{document.getElementById("ft"+p).innerHTML=lft(ALL,p);document.getElementById("fo"+p).innerHTML=lft(GO,p)});
 const saveG=()=>{try{localStorage.setItem(KG,JSON.stringify(GG));localStorage.setItem(KN,JSON.stringify(NN))}catch(e){}};
 gt.addEventListener("change",e=>{const t=e.target;if(t.type==="checkbox"){GG[t.id]=t.checked;sync(t.id,{v:t.checked})}else if(t.type==="radio"){const m=t.id.match(/^s_(\w+)_(\d)$/);if(m){GG["s_"+m[1]]=+m[2];sync("s_"+m[1],{v:+m[2]})}}saveG();foot()});
@@ -364,7 +367,7 @@ const applyAll=docs=>{const T={};docs.forEach(d=>{const x=d.data()||{};const id=
 })();
 
 const B=[["Самолёт (пример)","€215","€104"],["Багаж (чемодан на двоих)","~€50","~€50"],["Поезд NS до аэропорта / поезд Украина ↔ Будапешт + ночь в хостеле","~€46","~€140"],["Жильё внизу","~€60","~€60"],["Поезд и такси в Греции","~€40","~€40"],["Еда и газ","~€110","~€110"],["Страховка с покрытием зимних гор","~€60","~€60"]];
-document.getElementById("budT").innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td class="n">${b[2]}</td></tr>`).join("")+`<tr class="tot"><td>Итого</td><td class="n">≈ €580</td><td class="n">≈ €565</td></tr>`;
+document.getElementById("budT").innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="n">${BU(b[1])}</td><td class="n">${BU(b[2])}</td></tr>`).join("")+`<tr class="tot"><td>Итого</td><td class="n">${BU("≈ €580")}</td><td class="n">${BU("≈ €565")}</td></tr>`;
 
 }
 </script>
