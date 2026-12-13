@@ -272,7 +272,7 @@ scene.add(new THREE.Mesh(geo3,new THREE.MeshBasicMaterial({map:terrTex})));
  scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})))}
 
 // route
-const rp=ROUTE.map(([a,b])=>pos(a,b,10));
+const rp=ROUTE.map(([a,b])=>pos(a,b,18));
 const curve=new THREE.CatmullRomCurve3(rp,false,"centripetal",.2);
 const TSEG=900;
 scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,TSEG,.22,8,false),new THREE.MeshBasicMaterial({color:"#ffffff",transparent:true,opacity:.55})));
