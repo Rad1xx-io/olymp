@@ -229,7 +229,11 @@ const grid=(lat,lon)=>[(lon-LON0)/(LON1-LON0)*(W-1),(LAT1-lat)/(LAT1-LAT0)*(H-1)
 const elev=(lat,lon)=>hAt(...grid(lat,lon));
 const pos=(lat,lon,up=0)=>{const [gx,gz]=grid(lat,lon);return new THREE.Vector3((gx/(W-1)-.5)*MX*S,((hAt(gx,gz)-BASE)*EX+up)*S,(gz/(H-1)-.5)*MZ*S)};
 
-const R=new THREE.WebGLRenderer({canvas:c3,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const R=new THREE.WebGLRenderer({canvas:c3,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+c3.addEventListener("webglcontextlost",ev=>{ev.preventDefault();setTimeout(()=>{if(!R.getContext().isContextLost())return;const n=+(sessionStorage.getItem("glr")||0);
+ if(n<2){sessionStorage.setItem("glr",n+1);location.replace(location.pathname+"#t="+Math.round(t)+"&v="+view);location.reload()}
+ else{const d=document.createElement("div");d.id="glerr";d.style.cssText="position:fixed;inset:0;display:grid;place-items:center;z-index:3;padding:20px;text-align:center;color:#c9d8ea";d.innerHTML="Браузер отключил 3D-графику.<br>Закройте другие вкладки с 3D-картой и обновите страницу.";document.body.appendChild(d)}},1200)});
+setTimeout(()=>sessionStorage.removeItem("glr"),15000);
 R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
 {const cv=document.createElement("canvas");cv.width=2;cv.height=256;const x=cv.getContext("2d"),gd=x.createLinearGradient(0,0,0,256);gd.addColorStop(0,"#0b1a30");gd.addColorStop(.55,"#2b5683");gd.addColorStop(1,"#9cc2e6");x.fillStyle=gd;x.fillRect(0,0,2,256);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;scene.background=tx}
@@ -257,8 +261,8 @@ const TW=innerWidth<700?1536:2048,TH=Math.round(2048*MZ/MX);
   if(cl)lum*=hc%5===0?.72:.86;
   const o=(j*TW+i)*4;D[o]=Math.min(255,c[0]*lum);D[o+1]=Math.min(255,c[1]*lum);D[o+2]=Math.min(255,c[2]*lum);D[o+3]=255}
  x.putImageData(img,0,0);var terrTex=new THREE.CanvasTexture(cv);terrTex.colorSpace=THREE.SRGBColorSpace;terrTex.anisotropy=R.capabilities.getMaxAnisotropy()}
-const geo3=new THREE.PlaneGeometry(MX*S,MZ*S,W-1,H-1);geo3.rotateX(-Math.PI/2);
-{const p=geo3.attributes.position;for(let k=0;k<p.count;k++)p.setY(k,(HT[k]-BASE)*EX*S)}
+const GW=341,GH=291;const geo3=new THREE.PlaneGeometry(MX*S,MZ*S,GW-1,GH-1);geo3.rotateX(-Math.PI/2);
+{const p=geo3.attributes.position;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)p.setY(j*GW+i,(hAt(i*(W-1)/(GW-1),j*(H-1)/(GH-1))-BASE)*EX*S)}
 scene.add(new THREE.Mesh(geo3,new THREE.MeshBasicMaterial({map:terrTex})));
 // side walls
 {const pos3=[],idx=[],cols=[];const wall=(pts)=>{const b=pos3.length/3;pts.forEach(([x,y,z])=>{pos3.push(x,y,z,x,-2,z);cols.push(.33,.27,.2,.08,.07,.07)});for(let i=0;i<pts.length-1;i++){const a=b+i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}};
@@ -339,6 +343,7 @@ function frame(n){const dt=Math.min(.1,(n-lastN)/1000);lastN=n;
     if(!vis&&!L.dim&&L!==meLab){vis=true;up=0}}
    L.el.style.visibility=vis?"visible":"hidden";if(vis){L.line.style.height=Math.max(10,16+up)+"px";L.el.style.transform="translate("+x+"px,"+y+"px) translate(-50%,-100%)"}}}
  requestAnimationFrame(frame)}
+{const m=location.hash.match(/t=(\d+)/),v=location.hash.match(/v=(\w+)/);if(m)setT(+m[1]);if(v&&v[1]==="mtn")manual="mtn"}
 window.__d={setT,get t(){return t},cam,ctl,EV};
 requestAnimationFrame(frame);
 </script>
