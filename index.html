@@ -58,11 +58,11 @@ h3{font-size:18px;font-weight:600}
 .prog i{display:block;height:6px;background:var(--line);border-radius:3px;margin-top:4px;overflow:hidden}
 .prog i b{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
 .days{display:grid;gap:0;border-left:4px dashed var(--or);margin-left:14px}
-.day{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;padding:0 0 22px 22px;position:relative}
+.day{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:18px;padding:0 0 22px 22px;position:relative}
 .day::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--or)}
 .day.top::before{background:var(--or)}
-.day .d{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;white-space:nowrap;min-width:5.5em}
-.day .d small{display:block;font-family:"Golos Text";font-weight:600;font-size:14px;color:var(--soft)}
+.day .d{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;white-space:nowrap;min-width:0}
+.day .d small{display:block;white-space:normal;font-family:"Golos Text";font-weight:600;font-size:14px;color:var(--soft)}
 .day p{margin:0}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tl li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px}.tl b{font-variant-numeric:tabular-nums;color:var(--or)}
 .rules{background:var(--or);color:#1a0b04}
@@ -347,11 +347,11 @@ const D=[
   ["12:15","Такси или минивэн в аэропорт Салоник (~1 ч 15 мин). Рейсы после 16:00."]]],
  ["План Б","если в субботу остались в 1-м лагере",0,[
   ["Сб","Ночуем в Мигодзидисе, 2 360 м. Отбой в 19:30."],
-  ["Вс 04:30","Подъём. В 05:30 выходим с фонарями и без лишних вещей."],
+  ["04:30","Воскресенье, подъём. В 05:30 выходим с фонарями и без лишних вещей."],
   ["~08:00","Агиос Антониос, 2 816 м. Сильный ветер или туман — дальше не идём."],
   ["~09:30","Сколио, 2 912 м. Разворот не позже 11:00."],
   ["~12:30","Снова в Мигодзидисе. В 13:15 спуск, ~14:45 во Врисопулес, такси в 15:00."],
-  ["Не успели","Вторая ночь в укрытии. В пн в 08:00 спуск, в 09:45 такси, в 11:45 прокат."]]]];
+  ["Если не успели","Вторая ночь в укрытии. В пн в 08:00 спуск, в 09:45 такси, в 11:45 прокат."]]]];
 document.getElementById("days").innerHTML=D.map(d=>`<div class="day${d[2]?" top":""}"><div class="d">${d[0]}<small>${d[1]}</small></div><ul class="tl">${d[3].map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join("")}</ul></div>`).join("");
 
 const GP=[
